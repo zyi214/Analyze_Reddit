@@ -93,15 +93,11 @@ def find_tf(word, lst):
 
 	Returns: tf value of this word in list
 	'''
-	freq = 0
-	if len(lst) > 0:
-		max_freq = Counter(lst).most_common(1)[0][1] 
-	for element in lst:
-		if word == element:
-			freq += 1
-	tf = 0.5 + 0.5 * freq / max_freq
-	
-	return tf
+	if len(lst) == 0:
+		return 0
+	max_freq = Counter(lst).most_common(1)[0][1]
+	freq = sum(1 for element in lst if element == word)
+	return 0.5 + 0.5 * freq / max_freq
 
 
 def find_idf(word, bundle):
