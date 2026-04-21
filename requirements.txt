@@ -1,0 +1,8 @@
+django>=2.2.9
+pandas
+psaw
+matplotlib
+vaderSentiment
+wordcloud
+scipy
+seaborn

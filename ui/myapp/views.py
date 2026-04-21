@@ -86,15 +86,11 @@ def index(request):
             title = all_groups + " sentiment comparison"
 
             try:
-                if show_frequser or show_hotwords or show_corr:
-                    res = go(group_lst, start_date, end_date,
-                    num, ppw, title, show_frequser, show_hotwords, show_corr)
-                else:
-                    go(group_lst, start_date, end_date,
+                res = go(group_lst, start_date, end_date,
                     num, ppw, title, show_frequser, show_hotwords, show_corr)
                 context['graph_img'] = title + '.png'
             except Exception as e:
-                print('Exception caught')
+                context['error'] = str(e)
     else:
         form  = SearchForm()
 

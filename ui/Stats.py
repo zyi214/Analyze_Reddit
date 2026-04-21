@@ -132,7 +132,7 @@ def find_relations(dfs, subreddits, sig_score, start_date, end_date):
     
     dates_str = []
     for dd in dates:
-        dates_str.append(str(dd[:4]) + str(dd[5:7] + str(dd[8:10])))
+        dates_str.append(dd.replace('-', ''))
     
     for num, sd in enumerate(dates_str[:len(dates_str) - 3]):
         for i in range(3 , delta.days -3):

@@ -114,7 +114,7 @@ class Subreddit:
             if hasattr(sub, 'url'):
                 l_url.append(sub.url)
             else:
-                l_url.append[None]
+                l_url.append(None)
 
         df = pd.DataFrame({'id': l_id, 'title': l_title, 'author': l_author, \
             'text': l_selftext,'score': l_score, 'url': l_url, 'epoch_time':l_time, \
@@ -275,8 +275,8 @@ def get_posts(subreddits, dates):
             posts = subreddits[i].posts
             posts = posts[posts.ymd == date]
             most_popular = posts.sort_values('score', ascending = False).iloc[0]
-            group_posts.append(['Popular post of '+ str(date) + 'is: "'+
-                most_popular.title + '",upvotes:'+ most_popular.score])
+            group_posts.append(['Popular post of ' + str(date) + ' is: "' +
+                most_popular.title + '", upvotes: ' + str(most_popular.score)])
         i += 1
         all_popular_posts.append(group_posts)
     return all_popular_posts
@@ -332,7 +332,7 @@ def go(names, start_date, end_date, n, post_per_week, plot_title, \
     if analyze_user == False:
         results.append(None)
     else:
-        results.append(get_users_data(subreddits, post_per_week = 10))
+        results.append(get_users_data(subreddits, post_per_week=post_per_week))
     if analyze_words == False:
         results.append(None)
     else:

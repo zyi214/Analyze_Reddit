@@ -26,12 +26,12 @@ STATICFILES_DIRS = (
 # See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'iqt00fz@=j8=_+k164fhlr#&fwkl6sgta8x$levwql%r11p5=4'
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'iqt00fz@=j8=_+k164fhlr#&fwkl6sgta8x$levwql%r11p5=4')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if os.environ.get('DJANGO_ALLOWED_HOSTS') else []
 
 
 # Application definition
